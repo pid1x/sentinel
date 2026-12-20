@@ -1,0 +1,37 @@
+# Sentinel
+
+Sentinel reviews pull requests and posts its judgement back to the pull request.
+
+## Language
+
+**Review**:
+Sentinel's complete judgement of one pull request, made of the **Findings** of every **Axis** and one **Verdict**.
+_Avoid_: Code review, check, scan
+
+**Axis**:
+One of the four separate examinations that make up a **Review**: Bugs, Standards, Security and Spec.
+_Avoid_: Dimension, category, check
+
+**Reviewer**:
+The agent that applies one **Axis** to a pull request and returns that axis's **Findings**.
+_Avoid_: Sub-agent, checker, bot
+
+**Spec**:
+The **Axis** that asks whether a pull request does what was asked, and only that.
+_Avoid_: Scope check, ticket check
+
+**Base rules**:
+The rules Sentinel ships with for each **Axis**.
+_Avoid_: Default rules, core rules
+
+**Repo rules**:
+The rules a reviewed repository keeps for itself, applied together with the **Base rules**.
+_Avoid_: Custom rules, overrides
+
+**Finding**:
+A single objection one **Axis** raises against a pull request.
+_Avoid_: Issue, comment, violation
+
+**Verdict**:
+The overall outcome of a **Review**: approve, comment or request changes.
+_Avoid_: Result, decision, status
