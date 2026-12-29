@@ -165,3 +165,14 @@ test("--range reports a line that only a merge commit adds", (t) => {
   assert.equal(status, 1);
   assert.match(stderr, /notes\.txt:2 path/);
 });
+
+test("--range reads the whole history when the base is gone after a force-push", (t) => {
+  const { commit, check } = repository(t);
+  commit("/Users/jane/work\n", "Start");
+  const head = commit("clean\n", "Remove the path");
+
+  const { status, stderr } = check("1".repeat(40), head);
+
+  assert.equal(status, 1);
+  assert.match(stderr, /notes\.txt:1 path "\/Users\/jane"/);
+});
