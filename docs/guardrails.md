@@ -55,6 +55,7 @@ A new dependency needs a reason in the pull request. Check that the package exis
 - Secret scanning and push protection.
 - Dependabot alerts and security updates.
 - Private vulnerability reporting; see `SECURITY.md`.
+- Only collaborators with write access can open pull requests. Anyone can open an issue.
 - A ruleset on `main`: no deletion, no force-push, the CI jobs as required status checks.
 - Actions: a workflow from any outside contributor waits for approval, the default token is read-only, a workflow cannot create or approve a pull request, and every action must be pinned to a commit SHA.
 
