@@ -127,6 +127,15 @@ async function main() {
   /** @param {string[]} args */
   const git = (args) =>
     execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  /** @param {string} revision */
+  const isCommit = (revision) => {
+    try {
+      execFileSync("git", ["cat-file", "-e", `${revision}^{commit}`], { stdio: "ignore" });
+      return true;
+    } catch {
+      return false;
+    }
+  };
   /**
    * @param {string} diff
    * @param {string} [prefix]
@@ -143,8 +152,9 @@ async function main() {
     reportDiff(git(["diff", "--cached", "--unified=0", "--no-color", ...SCANNED_PATHS]));
   } else if (mode === "--range" && messageFile && head) {
     // Each commit on its own, for CI: a line that a later commit removes stays in the history.
-    // The base is all zeros when a push has no earlier commit.
-    const range = /^0+$/.test(messageFile) ? head : `${messageFile}..${head}`;
+    // The base is all zeros when a push has no earlier commit, and missing from the checkout
+    // after a force-push. Both read the whole history.
+    const range = isCommit(messageFile) ? `${messageFile}..${head}` : head;
     const commits = git(["log", "--format=%H", range]);
     for (const commit of commits.split("\n").filter(Boolean)) {
       // For a merge, --remerge-diff shows only what the merge itself changed.
