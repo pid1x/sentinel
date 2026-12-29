@@ -1,4 +1,4 @@
-  # Repositories relax standards only
+# Repositories relax standards only
 
 **Repo rules** can add to every **Axis**, but relax or switch off **Base rules**
 on the Standards axis only. Standards are matters of taste that a team settles
