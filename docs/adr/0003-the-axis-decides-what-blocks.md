@@ -1,12 +1,14 @@
 # The axis decides what blocks a merge
 
-A **Reviewer** assigns no severity. Whether a **Finding** is a **Blocker** or
-an **Optional finding** follows from its **Axis**, and on Spec from the kind of finding:
+A **Reviewer** assigns no severity. Whether a **Finding** is raised as a
+**Blocker** or as an **Optional finding** follows from its **Axis**, and on Spec
+from the kind of finding:
 
-- **Bugs and Security**: every finding is a blocker.
+- **Bugs and Security**: every finding is raised as a blocker.
 - **Standards**: every finding is optional.
-- **Spec**: a missing or wrongly implemented requirement is a blocker. Behaviour
-  nobody asked for is optional, also when the pull request body declares it.
+- **Spec**: a missing or wrongly implemented requirement is raised as a
+  blocker, also when the pull request body declares the deviation. Behaviour
+  nobody asked for is optional, declared or not.
 
 Before the review is posted, a **Verifier** tries to refute every blocker
 against the code:
@@ -14,7 +16,8 @@ against the code:
 - **Confirmed**: it is posted and blocks.
 - **Refuted**: it is dropped. The verifier has to name the place in the code
   that refutes it.
-- **Unclear**: it is listed as not confirmed and does not block.
+- **Unclear**: it becomes an **Unconfirmed finding**, which is listed and does
+  not block.
 
 When the verifier itself fails, the blockers stand and are marked as not
 double-checked.
@@ -46,7 +49,8 @@ nothing blocks.
 - **Post blockers unchecked.** Dropped because one false finding stops a merge.
 - **Let the author dismiss a blocker.** Dropped because the author is often an
   agent that wants to merge. An author replies with a reason, and the next
-  review checks that reason against the code.
+  review checks that reason against the code. Only replies from people with
+  write access count.
 
 ## Consequences
 

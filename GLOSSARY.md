@@ -48,6 +48,10 @@ _Avoid_: Critical, error, must-fix
 A **Finding** the author may leave unresolved.
 _Avoid_: Nit, warning, suggestion
 
+**Unconfirmed finding**:
+A **Finding** raised as a **Blocker** that the **Verifier** could neither confirm nor refute. It does not block the merge.
+_Avoid_: Possible blocker, suspicion
+
 **Verdict**:
 The overall outcome of a **Review**: approve, comment or request changes.
 _Avoid_: Result, decision, status

@@ -2,7 +2,7 @@
 
 Does the changed code do what it is meant to do?
 
-Report a finding when you can name the **trigger** (the input, state or sequence) and the **wrong outcome**. Every finding blocks the merge, so follow the trigger through the code until the outcome is certain. A suspicion without a trigger stays out.
+Report a finding when you can name the **trigger** (the input, state or sequence) and the **wrong outcome**. Every finding is raised as a blocker, so follow the trigger through the code until the outcome is certain. A suspicion without a trigger stays out.
 
 - **Wrong result**: off-by-one, inverted condition, wrong operator, swapped arguments, a stale variable after a rename, a collection changed while it is iterated.
 - **Unhandled absence**: null, undefined, an empty collection, a missing key or a variable unset on one path reaches code that needs a value.

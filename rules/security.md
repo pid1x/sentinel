@@ -2,7 +2,7 @@
 
 Does the diff let someone read, change or break what they should not reach?
 
-Report a finding when you can name the **attacker** (who controls the input) and the **gain** (what they get). Every finding blocks the merge. Hardening without an attack path stays out.
+Report a finding when you can name the **attacker** (who controls the input) and the **gain** (what they get). Every finding is raised as a blocker. Hardening without an attack path stays out.
 
 - **Injection**: input reaches SQL, a shell, HTML, a template, `eval`, a file path, an archive extraction or a redirect target without parameters, escaping for that context or an allowlist.
 - **Missing permission check**: a route or action open to callers it is not meant for, a check in the client only, an object fetched by id without checking whose it is, a second path around the check.
