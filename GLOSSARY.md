@@ -36,6 +36,14 @@ _Avoid_: Exception, waiver, suppression
 A single objection one **Axis** raises against a pull request.
 _Avoid_: Issue, comment, violation
 
+**Blocker**:
+A **Finding** that has to be resolved before the pull request is merged.
+_Avoid_: Critical, error, must-fix
+
+**Optional finding**:
+A **Finding** the author may leave unresolved.
+_Avoid_: Nit, warning, suggestion
+
 **Verdict**:
 The overall outcome of a **Review**: approve, comment or request changes.
 _Avoid_: Result, decision, status
