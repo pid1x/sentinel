@@ -28,6 +28,10 @@ _Avoid_: Default rules, core rules
 The rules a reviewed repository keeps for itself, applied together with the **Base rules**.
 _Avoid_: Custom rules, overrides
 
+**Repo context**:
+A fact a reviewed repository documents about a specific place in its code. A **Reviewer** weighs it, and the **Base rules** stay active.
+_Avoid_: Exception, waiver, suppression
+
 **Finding**:
 A single objection one **Axis** raises against a pull request.
 _Avoid_: Issue, comment, violation
