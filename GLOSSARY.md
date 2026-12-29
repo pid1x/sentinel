@@ -16,6 +16,10 @@ _Avoid_: Dimension, category, check
 The agent that applies one **Axis** to a pull request and returns that axis's **Findings**.
 _Avoid_: Sub-agent, checker, bot
 
+**Verifier**:
+The agent that tries to refute the **Blockers** the **Reviewers** raised, before the **Review** is posted.
+_Avoid_: Second reviewer, judge, validator
+
 **Spec**:
 The **Axis** that asks whether a pull request does what was asked, and only that.
 _Avoid_: Scope check, ticket check
@@ -35,6 +39,18 @@ _Avoid_: Exception, waiver, suppression
 **Finding**:
 A single objection one **Axis** raises against a pull request.
 _Avoid_: Issue, comment, violation
+
+**Blocker**:
+A **Finding** that has to be resolved before the pull request is merged.
+_Avoid_: Critical, error, must-fix
+
+**Optional finding**:
+A **Finding** the author may leave unresolved.
+_Avoid_: Nit, warning, suggestion
+
+**Unconfirmed finding**:
+A **Finding** raised as a **Blocker** that the **Verifier** could neither confirm nor refute. It does not block the merge.
+_Avoid_: Possible blocker, suspicion
 
 **Verdict**:
 The overall outcome of a **Review**: approve, comment or request changes.
