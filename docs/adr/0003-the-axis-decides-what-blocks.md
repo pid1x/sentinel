@@ -14,9 +14,14 @@ The **Verdict** follows from that:
 - **Approve**: there is no blocker and all four axes were reviewed.
 - **Comment**: there is no blocker, but an axis was not reviewed.
 
-An approval can carry optional findings. Where a branch requires reviews, GitHub
-keeps a pull request blocked until the reviewer who requested changes approves
-it. A comment would leave it blocked after every blocker is fixed.
+An approval can carry optional findings.
+
+GitHub counts an app's review towards a required review only if the app may
+write code, and Sentinel never asks for that permission. The verdict therefore
+also sets a status check on the reviewed commit, which a repository can require
+before a merge. The check succeeds on approve and fails on request changes and
+on comment, so a green check always means that all four axes were reviewed and
+nothing blocks.
 
 ## Considered Options
 
@@ -24,9 +29,15 @@ it. A comment would leave it blocked after every blocker is fixed.
   rest on a judgement that can differ between two runs on the same code.
 - **Approve only without any finding.** Dropped because one optional finding
   would keep a pull request blocked after its blockers are fixed.
+- **Ask for write access to code, so that GitHub counts the review itself.**
+  Dropped because a leaked private key could then change code in every
+  repository that installed the app.
 
 ## Consequences
 
+- Without the required status check, the verdict is advice.
+- The status check does not replace an approving review. A repository that
+  requires one still needs it from someone with write access.
 - A small bug blocks a merge as much as a large one.
 - Every base rule for Bugs and Security has to be precise enough to justify
   blocking a merge.
