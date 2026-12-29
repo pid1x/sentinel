@@ -16,6 +16,10 @@ _Avoid_: Dimension, category, check
 The agent that applies one **Axis** to a pull request and returns that axis's **Findings**.
 _Avoid_: Sub-agent, checker, bot
 
+**Verifier**:
+The agent that tries to refute the **Blockers** the **Reviewers** raised, before the **Review** is posted.
+_Avoid_: Second reviewer, judge, validator
+
 **Spec**:
 The **Axis** that asks whether a pull request does what was asked, and only that.
 _Avoid_: Scope check, ticket check

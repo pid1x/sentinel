@@ -8,6 +8,17 @@ an **Optional finding** follows from its **Axis**, and on Spec from the kind of 
 - **Spec**: a missing or wrongly implemented requirement is a blocker. Behaviour
   nobody asked for is optional, also when the pull request body declares it.
 
+Before the review is posted, a **Verifier** tries to refute every blocker
+against the code:
+
+- **Confirmed**: it is posted and blocks.
+- **Refuted**: it is dropped. The verifier has to name the place in the code
+  that refutes it.
+- **Unclear**: it is listed as not confirmed and does not block.
+
+When the verifier itself fails, the blockers stand and are marked as not
+double-checked.
+
 The **Verdict** follows from that:
 
 - **Request changes**: there is at least one blocker.
@@ -32,6 +43,10 @@ nothing blocks.
 - **Ask for write access to code, so that GitHub counts the review itself.**
   Dropped because a leaked private key could then change code in every
   repository that installed the app.
+- **Post blockers unchecked.** Dropped because one false finding stops a merge.
+- **Let the author dismiss a blocker.** Dropped because the author is often an
+  agent that wants to merge. An author replies with a reason, and the next
+  review checks that reason against the code.
 
 ## Consequences
 
@@ -41,3 +56,4 @@ nothing blocks.
 - A small bug blocks a merge as much as a large one.
 - Every base rule for Bugs and Security has to be precise enough to justify
   blocking a merge.
+- A real problem the verifier cannot confirm does not block the merge.
