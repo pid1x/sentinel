@@ -45,6 +45,7 @@ test("accepts addresses that identify no person", () => {
     "author 1234+octocat@users.noreply.github.com",
     "write to someone@example.com",
     "git clone git@github.com:acme/widgets.git",
+    "Signed-off-by: dependabot[bot] <support@github.com>",
   ].join("\n");
 
   assert.deepEqual(findViolations(text), []);
