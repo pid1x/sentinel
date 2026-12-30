@@ -7,8 +7,8 @@ from the kind of finding:
 - **Bugs and Security**: every finding is raised as a blocker.
 - **Standards**: every finding is optional.
 - **Spec**: a missing or wrongly implemented requirement is raised as a
-  blocker, also when the pull request body declares the deviation. Behaviour
-  nobody asked for is optional, declared or not.
+  blocker. Behaviour the pull request's title and body do not mention is
+  optional.
 
 Before the review is posted, a **Verifier** tries to refute every blocker
 against the code:

@@ -33,7 +33,7 @@ For people. The reviewers do not receive this file. Every rule is in our own wor
 ## Spec
 
 - **Not asked for**: Google Engineering Practices, "Small CLs" and "What to look for"; Tidy First? ch. 16
-- **Missing**, **Wrong**, **Declared but uncovered**: Sentinel's own rules
+- **Missing**, **Wrong**: Sentinel's own rules
 
 ## Standards
 

@@ -21,7 +21,7 @@ The agent that tries to refute the **Blockers** the **Reviewers** raised, before
 _Avoid_: Second reviewer, judge, validator
 
 **Spec**:
-The **Axis** that asks whether a pull request does what was asked, and only that.
+The **Axis** that asks whether a pull request does what its title and body say, and only that.
 _Avoid_: Scope check, ticket check
 
 **Base rules**:
