@@ -9,6 +9,10 @@ updates:
     groups:
       development:
         dependency-type: development
+    ignore:
+      # The major version follows the Node version in `engines` and CI.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /

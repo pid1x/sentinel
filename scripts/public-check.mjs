@@ -6,7 +6,7 @@ const HOME_PATH = /(?:\/Users|\/home|[A-Za-z]:\\Users)[/\\][A-Za-z0-9._-]+/g;
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
 const IMPERSONAL_EMAIL =
-  /^(?:noreply@|git@)|@(?:users\.noreply\.github\.com|example\.(?:com|org|net))$/i;
+  /^(?:noreply@|git@|support@github\.com$)|@(?:users\.noreply\.github\.com|example\.(?:com|org|net))$/i;
 
 // Bidirectional controls, zero-width characters and Unicode tag characters:
 // they change what a reader sees or hide text from a reader, and an agent still reads them.
