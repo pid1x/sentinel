@@ -1,0 +1,8 @@
+{
+  "githubApiUrl": "https://api.github.com",
+  "appId": 123456,
+  "pollIntervalSeconds": 60,
+  "accounts": {
+    "acme": {}
+  }
+}
