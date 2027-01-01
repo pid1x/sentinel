@@ -51,6 +51,15 @@ test("accepts addresses that identify no person", () => {
   assert.deepEqual(findViolations(text), []);
 });
 
+test("accepts a package name with its version", () => {
+  const text = [
+    "https://github.com/acme/widgets/commits/@acme/widgets@2.6.12/packages",
+    "npm install widgets@1.0.0-beta.1",
+  ].join("\n");
+
+  assert.deepEqual(findViolations(text), []);
+});
+
 test("reports characters a reader cannot see", () => {
   const text = ["ok \u202Edesrever", "zero\u200Bwidth", "tag \u{E0041}", "plain"].join("\n");
 
