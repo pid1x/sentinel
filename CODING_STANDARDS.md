@@ -4,7 +4,7 @@ Applied at review. A linter, hook or CI job enforces whatever it can; this file 
 
 ## Design
 
-- **A deployment configures itself through environment variables.** `.env.example` lists every variable the code reads. Code, tests and docs name no organisation, host or key.
+- **A deployment configures itself through one file outside every repository.** `sentinel.example.json` shows its settings. Credentials stay out of that file and come from environment variables or key files. `.env.example` lists every variable the code reads. Code, tests and docs name no account, host or key of a deployment.
 - **Each axis reports its own findings under its own heading.** Findings stay unmerged and unranked across axes.
 
 ## Filler
