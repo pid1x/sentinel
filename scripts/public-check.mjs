@@ -4,7 +4,9 @@
 
 const HOME_PATH = /(?:\/Users|\/home|[A-Za-z]:\\Users)[/\\][A-Za-z0-9._-]+/g;
 
-const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
+// The last label starts with a letter, as every top-level domain does. That leaves out a package
+// version such as `widgets@2.6.12`, which Dependabot writes into its commit messages.
+const EMAIL = /[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z][A-Za-z0-9-]+/g;
 const IMPERSONAL_EMAIL =
   /^(?:noreply@|git@|support@github\.com$)|@(?:users\.noreply\.github\.com|example\.(?:com|org|net))$/i;
 
