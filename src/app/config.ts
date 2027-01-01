@@ -11,6 +11,7 @@ export type Config = {
 };
 
 const SETTINGS = ["githubApiUrl", "appId", "pollIntervalSeconds", "accounts"];
+// Node turns a wait of more than 24.8 days into 1 ms, so the next poll would start at once.
 const LONGEST_POLL_INTERVAL_SECONDS = 24 * 60 * 60;
 
 /** Reads the file named by `SENTINEL_CONFIG`. Throws with the file and the place of an error. */
